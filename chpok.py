@@ -1,6 +1,6 @@
 from telethon import TelegramClient, events
 from dotenv import load_dotenv
-from winotify import Notification
+from winotify import Notification, audio
 import os
 import asyncio
 
@@ -31,6 +31,7 @@ async def handle_new_message(event):
         duration="long"
     )
 
+    toast.set_audio(audio.SMS, loop=False)
     toast.show()
 
 
